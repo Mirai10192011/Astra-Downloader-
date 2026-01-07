@@ -1,0 +1,21 @@
+<button onclick="downloadAstra()">Download Astra Client (HTML)</button>
+
+<script>
+async function downloadAstra() {
+    const url = "https://raw.githubusercontent.com/Mirai10192011/Astra-Client/main/index.html";
+
+    // Raw HTML を取得
+    const response = await fetch(url);
+    const text = await response.text();
+
+    // Blob に変換してダウンロード
+    const blob = new Blob([text], { type: "text/html" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Astra-Client.html";
+    link.click();
+
+    // 不要になったURLを解放
+    URL.revokeObjectURL(link.href);
+}
+</script>
